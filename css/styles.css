@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f1419;
+  color: #f1f5f4;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1 { margin: 0; font-weight: 600; font-size: 1.15rem; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #232b35;
+}
+.brand { display: flex; gap: .6rem; align-items: center; }
+.logo { color: #10b981; font-size: 1.2rem; }
+
+.contenedor {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
