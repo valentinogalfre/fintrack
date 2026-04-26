@@ -23,7 +23,8 @@ body {
   line-height: 1.5;
 }
 
-h1 { margin: 0; font-weight: 600; font-size: 1.15rem; }
+h1, h2 { margin: 0; font-weight: 600; }
+h2 { font-size: 1.05rem; margin-bottom: .9rem; }
 
 /* header */
 .topbar {
@@ -34,10 +35,43 @@ h1 { margin: 0; font-weight: 600; font-size: 1.15rem; }
   background: var(--panel);
 }
 .brand { display: flex; gap: .6rem; align-items: center; }
+.brand h1 { font-size: 1.15rem; }
 .logo { color: var(--verde); font-size: 1.2rem; }
 
 .contenedor {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.2rem 1.5rem 3rem;
+  display: grid;
+  gap: 1.2rem;
 }
+
+/* tip */
+.tip-banner {
+  background: linear-gradient(90deg, rgba(16,185,129,.12), rgba(59,130,246,.08));
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  padding: .8rem 1rem;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+/* dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 1rem 1.1rem;
+  border-radius: var(--radio);
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.card-label { color: var(--muted); font-size: .82rem; }
+.card-value { font-size: 1.4rem; font-weight: 600; }
+.verde { color: var(--verde); }
+.rojo { color: var(--rojo); }
