@@ -1,10 +1,23 @@
 let categoriasGlobal = [];
+let monedasGlobal = [];
 
 document.addEventListener('DOMContentLoaded', iniciar);
 
 async function iniciar() {
-  const res = await fetch('data/categorias.json');
-  categoriasGlobal = await res.json();
+  const [resCat, resMon] = await Promise.all([
+    fetch('data/categorias.json'),
+    fetch('data/monedas.json')
+  ]);
+  categoriasGlobal = await resCat.json();
+  monedasGlobal = await resMon.json();
+
+  // si no hay usuario, le pongo uno por defecto por ahora
+  let usuario = storage.getUsuario();
+  if (!usuario) {
+    usuario = { nombre: 'Invitado', moneda: monedasGlobal[0] };
+    storage.setUsuario(usuario);
+  }
+  document.getElementById('saludoUsuario').textContent = `Hola, ${usuario.nombre}`;
 
   poblarSelectCategorias(document.getElementById('inputTipo').value);
 

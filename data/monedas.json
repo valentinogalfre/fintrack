@@ -1,0 +1,7 @@
+[
+  { "codigo": "ARS", "nombre": "Peso Argentino", "simbolo": "$" },
+  { "codigo": "USD", "nombre": "Dólar Estadounidense", "simbolo": "US$" },
+  { "codigo": "EUR", "nombre": "Euro", "simbolo": "€" },
+  { "codigo": "BRL", "nombre": "Real Brasileño", "simbolo": "R$" },
+  { "codigo": "CLP", "nombre": "Peso Chileno", "simbolo": "CLP$" }
+]
