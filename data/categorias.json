@@ -1,0 +1,17 @@
+[
+  { "id": "g-comida", "nombre": "Comida", "tipo": "gasto", "icono": "🍔" },
+  { "id": "g-transporte", "nombre": "Transporte", "tipo": "gasto", "icono": "🚌" },
+  { "id": "g-ocio", "nombre": "Ocio", "tipo": "gasto", "icono": "🎬" },
+  { "id": "g-salud", "nombre": "Salud", "tipo": "gasto", "icono": "💊" },
+  { "id": "g-educacion", "nombre": "Educación", "tipo": "gasto", "icono": "📚" },
+  { "id": "g-servicios", "nombre": "Servicios", "tipo": "gasto", "icono": "💡" },
+  { "id": "g-hogar", "nombre": "Hogar", "tipo": "gasto", "icono": "🏠" },
+  { "id": "g-tec", "nombre": "Tecnología", "tipo": "gasto", "icono": "💻" },
+  { "id": "g-indum", "nombre": "Indumentaria", "tipo": "gasto", "icono": "👕" },
+  { "id": "g-otros", "nombre": "Otros gastos", "tipo": "gasto", "icono": "📦" },
+  { "id": "i-sueldo", "nombre": "Sueldo", "tipo": "ingreso", "icono": "💼" },
+  { "id": "i-freelance", "nombre": "Freelance", "tipo": "ingreso", "icono": "🧑‍💻" },
+  { "id": "i-inversiones", "nombre": "Inversiones", "tipo": "ingreso", "icono": "📈" },
+  { "id": "i-ventas", "nombre": "Ventas", "tipo": "ingreso", "icono": "🛒" },
+  { "id": "i-otros-i", "nombre": "Otros ingresos", "tipo": "ingreso", "icono": "✨" }
+]
