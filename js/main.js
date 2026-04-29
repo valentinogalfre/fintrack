@@ -1,6 +1,3 @@
-let categoriasGlobal = [];
-let monedasGlobal = [];
-
 document.addEventListener('DOMContentLoaded', iniciar);
 
 async function iniciar() {
@@ -8,36 +5,50 @@ async function iniciar() {
     fetch('data/categorias.json'),
     fetch('data/monedas.json')
   ]);
-  categoriasGlobal = await resCat.json();
-  monedasGlobal = await resMon.json();
+  const categorias = await resCat.json();
+  const monedas = await resMon.json();
 
-  // si no hay usuario, le pongo uno por defecto por ahora
+  setCategorias(categorias);
+
   let usuario = storage.getUsuario();
   if (!usuario) {
-    usuario = { nombre: 'Invitado', moneda: monedasGlobal[0] };
+    usuario = { nombre: 'Invitado', moneda: monedas[0] };
     storage.setUsuario(usuario);
   }
-  document.getElementById('saludoUsuario').textContent = `Hola, ${usuario.nombre}`;
+  setMoneda(usuario.moneda);
+  sel('saludoUsuario').textContent = `Hola, ${usuario.nombre}`;
 
-  poblarSelectCategorias(document.getElementById('inputTipo').value);
+  setTransaccionesIniciales(storage.getTransacciones());
 
-  document.getElementById('inputTipo').addEventListener('change', e => {
-    poblarSelectCategorias(e.target.value);
-  });
+  poblarSelectCategorias(sel('inputTipo').value);
+  sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
 
-  document.getElementById('formTransaccion').addEventListener('submit', (e) => {
-    e.preventDefault();
-  });
+  pintarTabla();
+
+  sel('inputTipo').addEventListener('change', e => poblarSelectCategorias(e.target.value));
+  sel('formTransaccion').addEventListener('submit', onSubmitForm);
+  sel('tablaMovs').addEventListener('click', onClickTabla);
 }
 
-function poblarSelectCategorias(tipo) {
-  const select = document.getElementById('inputCategoria');
-  select.replaceChildren();
-  const filtradas = categoriasGlobal.filter(c => c.tipo === tipo);
-  for (const c of filtradas) {
-    const opt = document.createElement('option');
-    opt.value = c.id;
-    opt.textContent = `${c.icono} ${c.nombre}`;
-    select.appendChild(opt);
-  }
+function onSubmitForm(e) {
+  e.preventDefault();
+  const form = e.target;
+  agregarTransaccion({
+    tipo: form.tipo.value,
+    categoriaId: form.categoria.value,
+    monto: parseFloat(form.monto.value),
+    descripcion: form.descripcion.value.trim(),
+    fecha: form.fecha.value
+  });
+  form.reset();
+  poblarSelectCategorias(sel('inputTipo').value);
+  sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
+  pintarTabla();
+}
+
+function onClickTabla(e) {
+  const btn = e.target.closest('.btn-eliminar');
+  if (!btn) return;
+  eliminarTransaccion(btn.dataset.id);
+  pintarTabla();
 }

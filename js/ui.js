@@ -1,0 +1,80 @@
+// helpers de DOM
+
+const sel = id => document.getElementById(id);
+
+let categoriasGlobal = [];
+let monedaActual = { simbolo: '$' };
+
+function setCategorias(cats) { categoriasGlobal = cats; }
+function setMoneda(m) { if (m) monedaActual = m; }
+
+function formatearMonto(n) {
+  const valor = Number(n) || 0;
+  return monedaActual.simbolo + ' ' + valor.toLocaleString('es-AR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function poblarSelectCategorias(tipo) {
+  const select = sel('inputCategoria');
+  select.replaceChildren();
+  const filtradas = categoriasGlobal.filter(c => c.tipo === tipo);
+  for (const c of filtradas) {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = `${c.icono} ${c.nombre}`;
+    select.appendChild(opt);
+  }
+}
+
+function pintarTabla() {
+  const tbody = sel('tablaMovs');
+  const lista = [...getTransacciones()].sort((a,b) => a.fecha < b.fecha ? 1 : -1);
+  tbody.replaceChildren();
+
+  if (lista.length === 0) {
+    sel('tablaVacia').style.display = 'block';
+    return;
+  }
+  sel('tablaVacia').style.display = 'none';
+
+  for (const t of lista) {
+    tbody.appendChild(filaTransaccion(t));
+  }
+}
+
+function filaTransaccion(t) {
+  const cat = categoriasGlobal.find(c => c.id === t.categoriaId);
+  const tr = document.createElement('tr');
+
+  const tdFecha = document.createElement('td');
+  tdFecha.textContent = dayjs(t.fecha).format('DD/MM/YYYY');
+
+  const tdTipo = document.createElement('td');
+  const badge = document.createElement('span');
+  badge.className = `badge ${t.tipo}`;
+  badge.textContent = t.tipo;
+  tdTipo.appendChild(badge);
+
+  const tdCat = document.createElement('td');
+  tdCat.textContent = cat ? `${cat.icono} ${cat.nombre}` : '—';
+
+  const tdDesc = document.createElement('td');
+  tdDesc.textContent = t.descripcion || '—';
+
+  const tdMonto = document.createElement('td');
+  tdMonto.className = t.tipo === 'ingreso' ? 'verde' : 'rojo';
+  const signo = t.tipo === 'ingreso' ? '+ ' : '- ';
+  tdMonto.textContent = signo + formatearMonto(t.monto);
+
+  const tdAcc = document.createElement('td');
+  const btn = document.createElement('button');
+  btn.className = 'btn-eliminar';
+  btn.dataset.id = t.id;
+  btn.textContent = 'Borrar';
+  tdAcc.appendChild(btn);
+
+  tr.append(tdFecha, tdTipo, tdCat, tdDesc, tdMonto, tdAcc);
+  return tr;
+}

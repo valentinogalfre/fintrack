@@ -57,9 +57,32 @@
       </form>
     </section>
 
+    <section class="panel">
+      <h2>Movimientos</h2>
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Categoría</th>
+              <th>Descripción</th>
+              <th>Monto</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tablaMovs"></tbody>
+        </table>
+        <p class="vacio" id="tablaVacia">No hay movimientos para mostrar.</p>
+      </div>
+    </section>
+
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/transacciones.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
