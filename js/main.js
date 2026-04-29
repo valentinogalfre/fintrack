@@ -23,7 +23,7 @@ async function iniciar() {
   poblarSelectCategorias(sel('inputTipo').value);
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
 
-  pintarTabla();
+  refrescarTodo();
 
   sel('inputTipo').addEventListener('change', e => poblarSelectCategorias(e.target.value));
   sel('formTransaccion').addEventListener('submit', onSubmitForm);
@@ -43,12 +43,17 @@ function onSubmitForm(e) {
   form.reset();
   poblarSelectCategorias(sel('inputTipo').value);
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
-  pintarTabla();
+  refrescarTodo();
 }
 
 function onClickTabla(e) {
   const btn = e.target.closest('.btn-eliminar');
   if (!btn) return;
   eliminarTransaccion(btn.dataset.id);
+  pintarTabla();
+}
+
+function refrescarTodo() {
+  pintarKPIs(calcularTotales());
   pintarTabla();
 }

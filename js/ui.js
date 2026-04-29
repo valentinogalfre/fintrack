@@ -78,3 +78,14 @@ function filaTransaccion(t) {
   tr.append(tdFecha, tdTipo, tdCat, tdDesc, tdMonto, tdAcc);
   return tr;
 }
+
+function pintarKPIs(totales) {
+  sel('saldoTotal').textContent = formatearMonto(totales.saldo);
+  sel('ingresosMes').textContent = formatearMonto(totales.ingresosMes);
+  sel('gastosMes').textContent = formatearMonto(totales.gastosMes);
+  const balanceEl = sel('balanceMes');
+  balanceEl.textContent = formatearMonto(totales.balanceMes);
+  balanceEl.classList.remove('verde', 'rojo');
+  if (totales.balanceMes > 0) balanceEl.classList.add('verde');
+  else if (totales.balanceMes < 0) balanceEl.classList.add('rojo');
+}
