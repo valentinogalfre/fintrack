@@ -89,3 +89,19 @@ function pintarKPIs(totales) {
   if (totales.balanceMes > 0) balanceEl.classList.add('verde');
   else if (totales.balanceMes < 0) balanceEl.classList.add('rojo');
 }
+
+async function confirmarEliminar() {
+  const r = await Swal.fire({
+    title: '¿Eliminar transacción?',
+    text: 'No se puede deshacer.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Sí, borrar',
+    cancelButtonText: 'Cancelar',
+    confirmButtonColor: '#ef4444',
+    cancelButtonColor: '#3b82f6',
+    background: '#161c24',
+    color: '#f1f5f4'
+  });
+  return r.isConfirmed;
+}

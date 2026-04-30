@@ -46,11 +46,12 @@ function onSubmitForm(e) {
   refrescarTodo();
 }
 
-function onClickTabla(e) {
+async function onClickTabla(e) {
   const btn = e.target.closest('.btn-eliminar');
   if (!btn) return;
+  const ok = await confirmarEliminar();
+  if (!ok) return;
   eliminarTransaccion(btn.dataset.id);
-  // FIX: faltaba refrescar KPIs aca, solo pintaba la tabla
   refrescarTodo();
 }
 
