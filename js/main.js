@@ -50,7 +50,8 @@ function onClickTabla(e) {
   const btn = e.target.closest('.btn-eliminar');
   if (!btn) return;
   eliminarTransaccion(btn.dataset.id);
-  pintarTabla();
+  // FIX: faltaba refrescar KPIs aca, solo pintaba la tabla
+  refrescarTodo();
 }
 
 function refrescarTodo() {
