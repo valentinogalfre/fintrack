@@ -6,6 +6,27 @@ let categoriasGlobal = [];
 let monedaActual = { simbolo: '$' };
 
 function setCategorias(cats) { categoriasGlobal = cats; }
+function mostrarToast(msg, tipo) {
+  const colores = {
+    ok: '#10b981',
+    error: '#ef4444',
+    info: '#3b82f6'
+  };
+  Toastify({
+    text: msg,
+    duration: 2600,
+    gravity: 'top',
+    position: 'right',
+    stopOnFocus: true,
+    style: {
+      background: colores[tipo] || colores.info,
+      color: '#fff',
+      fontFamily: 'Inter, sans-serif',
+      borderRadius: '8px'
+    }
+  }).showToast();
+}
+
 function setMoneda(m) { if (m) monedaActual = m; }
 
 function formatearMonto(n) {

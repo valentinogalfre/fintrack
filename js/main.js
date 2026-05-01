@@ -33,13 +33,19 @@ async function iniciar() {
 function onSubmitForm(e) {
   e.preventDefault();
   const form = e.target;
+  const monto = parseFloat(form.monto.value);
+  if (!monto || monto <= 0) {
+    mostrarToast('Poné un monto válido', 'error');
+    return;
+  }
   agregarTransaccion({
     tipo: form.tipo.value,
     categoriaId: form.categoria.value,
-    monto: parseFloat(form.monto.value),
+    monto,
     descripcion: form.descripcion.value.trim(),
     fecha: form.fecha.value
   });
+  mostrarToast('Transacción agregada', 'ok');
   form.reset();
   poblarSelectCategorias(sel('inputTipo').value);
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
@@ -52,6 +58,7 @@ async function onClickTabla(e) {
   const ok = await confirmarEliminar();
   if (!ok) return;
   eliminarTransaccion(btn.dataset.id);
+  mostrarToast('Movimiento eliminado', 'ok');
   refrescarTodo();
 }
 
