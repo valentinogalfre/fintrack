@@ -55,3 +55,20 @@ function calcularTotales() {
     balanceMes: ingresosMes - gastosMes
   };
 }
+
+// agrupa los gastos por categoria, devuelve labels y data para chart.js
+function gastosPorCategoria(categorias) {
+  const acum = {};
+  for (const t of transacciones) {
+    if (t.tipo !== 'gasto') continue;
+    acum[t.categoriaId] = (acum[t.categoriaId] || 0) + Number(t.monto);
+  }
+  const labels = [];
+  const data = [];
+  for (const id in acum) {
+    const cat = categorias.find(c => c.id === id);
+    labels.push(cat ? cat.nombre : id);
+    data.push(acum[id]);
+  }
+  return { labels, data };
+}

@@ -65,4 +65,5 @@ async function onClickTabla(e) {
 function refrescarTodo() {
   pintarKPIs(calcularTotales());
   pintarTabla();
+  renderGrafico(gastosPorCategoria(categoriasGlobal));
 }

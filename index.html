@@ -30,7 +30,8 @@
       <article class="card"><span class="card-label">Balance del mes</span><strong class="card-value" id="balanceMes">$ 0,00</strong></article>
     </section>
 
-    <section class="panel">
+    <section class="grid-form">
+      <div class="panel">
       <h2>Nueva transacción</h2>
       <form id="formTransaccion" class="form" autocomplete="off">
         <div class="form-row">
@@ -57,6 +58,15 @@
         </label>
         <button type="submit" class="btn-primary">Agregar</button>
       </form>
+      </div>
+
+      <div class="panel">
+        <h2>Gastos por categoría</h2>
+        <div class="canvas-wrap">
+          <canvas id="graficoCategorias"></canvas>
+          <p class="empty-chart" id="emptyChart">Todavía no hay gastos cargados.</p>
+        </div>
+      </div>
     </section>
 
     <section class="panel">
@@ -81,12 +91,14 @@
 
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/transacciones.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/grafico.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
