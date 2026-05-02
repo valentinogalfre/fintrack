@@ -4,6 +4,20 @@ const sel = id => document.getElementById(id);
 
 let categoriasGlobal = [];
 let monedaActual = { simbolo: '$' };
+let estadoFiltros = {
+  tipo: 'todos',
+  categoriaId: 'todas',
+  sortBy: 'fecha',
+  sortDir: 'desc'
+};
+
+function setEstadoFiltros(parcial) {
+  estadoFiltros = { ...estadoFiltros, ...parcial };
+}
+
+function getEstadoFiltros() {
+  return estadoFiltros;
+}
 
 function setCategorias(cats) { categoriasGlobal = cats; }
 function mostrarToast(msg, tipo) {
@@ -51,7 +65,7 @@ function poblarSelectCategorias(tipo) {
 
 function pintarTabla() {
   const tbody = sel('tablaMovs');
-  const lista = [...getTransacciones()].sort((a,b) => a.fecha < b.fecha ? 1 : -1);
+  const lista = filtrarYOrdenar(estadoFiltros);
   tbody.replaceChildren();
 
   if (lista.length === 0) {
@@ -125,4 +139,21 @@ async function confirmarEliminar() {
     color: '#f1f5f4'
   });
   return r.isConfirmed;
+}
+
+
+function poblarFiltroCategorias() {
+  const select = sel('filtroCategoria');
+  // dejo la primera opcion fija
+  select.replaceChildren();
+  const def = document.createElement('option');
+  def.value = 'todas';
+  def.textContent = 'Todas las categorías';
+  select.appendChild(def);
+  for (const c of categoriasGlobal) {
+    const opt = document.createElement('option');
+    opt.value = c.id;
+    opt.textContent = `${c.icono} ${c.nombre}`;
+    select.appendChild(opt);
+  }
 }

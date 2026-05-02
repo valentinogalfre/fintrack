@@ -189,3 +189,25 @@ canvas { max-height: 280px; }
   color: var(--muted);
   font-size: .9rem;
 }
+
+/* movimientos header + filtros */
+.movs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.filtros { display: flex; gap: .5rem; }
+.filtros select {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: .45rem .55rem;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-family: inherit;
+}
+.tabla th.ord { cursor: pointer; user-select: none; }
+.tabla th.ord:hover { color: var(--text); }

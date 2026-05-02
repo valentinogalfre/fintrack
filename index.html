@@ -70,16 +70,28 @@
     </section>
 
     <section class="panel">
-      <h2>Movimientos</h2>
+      <div class="movs-header">
+        <h2>Movimientos</h2>
+        <div class="filtros">
+          <select id="filtroTipo">
+            <option value="todos">Todos</option>
+            <option value="ingreso">Ingresos</option>
+            <option value="gasto">Gastos</option>
+          </select>
+          <select id="filtroCategoria">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
+      </div>
       <div class="tabla-wrap">
         <table class="tabla">
           <thead>
             <tr>
-              <th>Fecha</th>
+              <th class="ord" data-sort="fecha">Fecha</th>
               <th>Tipo</th>
               <th>Categoría</th>
               <th>Descripción</th>
-              <th>Monto</th>
+              <th class="ord" data-sort="monto">Monto</th>
               <th></th>
             </tr>
           </thead>

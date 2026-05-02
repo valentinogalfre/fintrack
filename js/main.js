@@ -21,6 +21,7 @@ async function iniciar() {
   setTransaccionesIniciales(storage.getTransacciones());
 
   poblarSelectCategorias(sel('inputTipo').value);
+  poblarFiltroCategorias();
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
 
   refrescarTodo();
@@ -28,6 +29,25 @@ async function iniciar() {
   sel('inputTipo').addEventListener('change', e => poblarSelectCategorias(e.target.value));
   sel('formTransaccion').addEventListener('submit', onSubmitForm);
   sel('tablaMovs').addEventListener('click', onClickTabla);
+
+  sel('filtroTipo').addEventListener('change', e => {
+    setEstadoFiltros({ tipo: e.target.value });
+    pintarTabla();
+  });
+  sel('filtroCategoria').addEventListener('change', e => {
+    setEstadoFiltros({ categoriaId: e.target.value });
+    pintarTabla();
+  });
+
+  document.querySelectorAll('th.ord').forEach(th => {
+    th.addEventListener('click', () => {
+      const sortBy = th.dataset.sort;
+      const actual = getEstadoFiltros();
+      const nuevoDir = actual.sortBy === sortBy && actual.sortDir === 'desc' ? 'asc' : 'desc';
+      setEstadoFiltros({ sortBy, sortDir: nuevoDir });
+      pintarTabla();
+    });
+  });
 }
 
 function onSubmitForm(e) {
@@ -48,6 +68,7 @@ function onSubmitForm(e) {
   mostrarToast('Transacción agregada', 'ok');
   form.reset();
   poblarSelectCategorias(sel('inputTipo').value);
+  poblarFiltroCategorias();
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
   refrescarTodo();
 }

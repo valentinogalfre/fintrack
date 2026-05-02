@@ -72,3 +72,24 @@ function gastosPorCategoria(categorias) {
   }
   return { labels, data };
 }
+
+// aplica filtros y ordenamiento, devuelve copia nueva
+function filtrarYOrdenar(opciones) {
+  const { tipo, categoriaId, sortBy, sortDir } = opciones;
+  let lista = [...transacciones];
+
+  if (tipo && tipo !== 'todos') {
+    lista = lista.filter(t => t.tipo === tipo);
+  }
+  if (categoriaId && categoriaId !== 'todas') {
+    lista = lista.filter(t => t.categoriaId === categoriaId);
+  }
+
+  const dir = sortDir === 'asc' ? 1 : -1;
+  if (sortBy === 'monto') {
+    lista.sort((a, b) => (a.monto - b.monto) * dir);
+  } else {
+    lista.sort((a, b) => (a.fecha < b.fecha ? -1 : 1) * dir);
+  }
+  return lista;
+}
