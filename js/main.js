@@ -1,22 +1,40 @@
 document.addEventListener('DOMContentLoaded', iniciar);
 
 async function iniciar() {
-  const [resCat, resMon] = await Promise.all([
-    fetch('data/categorias.json'),
-    fetch('data/monedas.json')
-  ]);
-  const categorias = await resCat.json();
-  const monedas = await resMon.json();
+  aplicarTema(storage.getTema());
+
+  let categorias, monedas, tips;
+  try {
+    const [resCat, resMon, resTips] = await Promise.all([
+      fetch('data/categorias.json'),
+      fetch('data/monedas.json'),
+      fetch('data/tips.json')
+    ]);
+    categorias = await resCat.json();
+    monedas = await resMon.json();
+    tips = await resTips.json();
+  } catch (e) {
+    mostrarToast('No pude cargar los datos iniciales', 'error');
+    return;
+  }
 
   setCategorias(categorias);
 
   let usuario = storage.getUsuario();
   if (!usuario) {
-    usuario = { nombre: 'Invitado', moneda: monedas[0] };
-    storage.setUsuario(usuario);
+    const nuevo = await pedirOnboarding(monedas);
+    if (nuevo) {
+      usuario = nuevo;
+      storage.setUsuario(usuario);
+      mostrarToast(`Bienvenido, ${usuario.nombre}!`, 'ok');
+    } else {
+      usuario = { nombre: 'Invitado', moneda: monedas[0] };
+      storage.setUsuario(usuario);
+    }
   }
   setMoneda(usuario.moneda);
-  sel('saludoUsuario').textContent = `Hola, ${usuario.nombre}`;
+  pintarSaludo(usuario.nombre);
+  pintarTip(tips);
 
   setTransaccionesIniciales(storage.getTransacciones());
 
@@ -47,6 +65,13 @@ async function iniciar() {
       setEstadoFiltros({ sortBy, sortDir: nuevoDir });
       pintarTabla();
     });
+  });
+
+  sel('toggleTema').addEventListener('click', () => {
+    const actual = storage.getTema();
+    const nuevo = actual === 'oscuro' ? 'claro' : 'oscuro';
+    storage.setTema(nuevo);
+    aplicarTema(nuevo);
   });
 }
 

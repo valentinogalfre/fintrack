@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinTrack</title>
+  <title>FinTrack — Gestor de finanzas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -16,12 +19,13 @@
     </div>
     <div class="topbar-right">
       <span class="hello" id="saludoUsuario"></span>
+      <button class="btn-icon" id="toggleTema" title="Cambiar tema">🌓</button>
     </div>
   </header>
 
   <main class="contenedor">
 
-    <section class="tip-banner" id="tipBanner">💡 Cargá tu primer movimiento</section>
+    <section class="tip-banner" id="tipBanner"></section>
 
     <section class="dashboard">
       <article class="card"><span class="card-label">Saldo total</span><strong class="card-value" id="saldoTotal">$ 0,00</strong></article>
@@ -102,6 +106,10 @@
     </section>
 
   </main>
+
+  <footer class="footer">
+    <small>FinTrack · Entrega final del curso de JavaScript</small>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -1,6 +1,7 @@
 // claves para localStorage
 const KEY_TX = 'fintrack:transacciones';
 const KEY_USER = 'fintrack:usuario';
+const KEY_TEMA = 'fintrack:tema';
 
 const storage = {
   getTransacciones() {
@@ -22,5 +23,12 @@ const storage = {
   },
   setUsuario(data) {
     localStorage.setItem(KEY_USER, JSON.stringify(data));
+  },
+
+  getTema() {
+    return localStorage.getItem(KEY_TEMA) || 'oscuro';
+  },
+  setTema(valor) {
+    localStorage.setItem(KEY_TEMA, valor);
   }
 };

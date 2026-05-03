@@ -157,3 +157,62 @@ function poblarFiltroCategorias() {
     select.appendChild(opt);
   }
 }
+
+
+function aplicarTema(tema) {
+  if (tema === 'claro') document.body.classList.add('claro');
+  else document.body.classList.remove('claro');
+}
+
+function pintarSaludo(nombre) {
+  sel('saludoUsuario').textContent = `Hola, ${nombre}`;
+}
+
+function pintarTip(tips) {
+  if (!tips || !tips.length) return;
+  const random = tips[Math.floor(Math.random() * tips.length)];
+  sel('tipBanner').textContent = '💡 ' + random;
+}
+
+async function pedirOnboarding(monedas) {
+  const wrapper = document.createElement('div');
+  const inputNombre = document.createElement('input');
+  inputNombre.id = 'swalNombre';
+  inputNombre.className = 'swal2-input';
+  inputNombre.placeholder = 'Tu nombre';
+  inputNombre.maxLength = 20;
+
+  const selectMoneda = document.createElement('select');
+  selectMoneda.id = 'swalMoneda';
+  selectMoneda.className = 'swal2-select';
+  for (const m of monedas) {
+    const opt = document.createElement('option');
+    opt.value = m.codigo;
+    opt.textContent = `${m.codigo} — ${m.nombre}`;
+    selectMoneda.appendChild(opt);
+  }
+  wrapper.append(inputNombre, selectMoneda);
+
+  const { value } = await Swal.fire({
+    title: 'Bienvenido a FinTrack',
+    html: wrapper,
+    confirmButtonText: 'Empezar',
+    confirmButtonColor: '#10b981',
+    background: '#161c24',
+    color: '#f1f5f4',
+    allowOutsideClick: false,
+    preConfirm: () => {
+      const nombre = document.getElementById('swalNombre').value.trim();
+      const codigo = document.getElementById('swalMoneda').value;
+      if (!nombre) {
+        Swal.showValidationMessage('Necesito un nombre');
+        return false;
+      }
+      return { nombre, codigo };
+    }
+  });
+
+  if (!value) return null;
+  const moneda = monedas.find(m => m.codigo === value.codigo);
+  return { nombre: value.nombre, moneda };
+}
