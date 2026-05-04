@@ -1,4 +1,5 @@
-// crud de transacciones, persiste con storage
+// modulo central de transacciones
+// trabaja contra el array que vive en memoria y persiste con storage
 
 let transacciones = [];
 
@@ -11,6 +12,7 @@ function getTransacciones() {
 }
 
 function agregarTransaccion(tx) {
+  // genero un id simple basado en timestamp + random
   const nueva = {
     id: Date.now() + '-' + Math.floor(Math.random() * 1000),
     tipo: tx.tipo,

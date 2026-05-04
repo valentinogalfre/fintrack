@@ -1,8 +1,11 @@
+// punto de entrada, ata todo
+
 document.addEventListener('DOMContentLoaded', iniciar);
 
 async function iniciar() {
   aplicarTema(storage.getTema());
 
+  // arranco cargando los json en paralelo
   let categorias, monedas, tips;
   try {
     const [resCat, resMon, resTips] = await Promise.all([
@@ -20,6 +23,7 @@ async function iniciar() {
 
   setCategorias(categorias);
 
+  // si no hay usuario arranco onboarding
   let usuario = storage.getUsuario();
   if (!usuario) {
     const nuevo = await pedirOnboarding(monedas);
@@ -28,23 +32,32 @@ async function iniciar() {
       storage.setUsuario(usuario);
       mostrarToast(`Bienvenido, ${usuario.nombre}!`, 'ok');
     } else {
+      // si cancela uso un default
       usuario = { nombre: 'Invitado', moneda: monedas[0] };
       storage.setUsuario(usuario);
     }
   }
+
   setMoneda(usuario.moneda);
   pintarSaludo(usuario.nombre);
   pintarTip(tips);
 
+  // levanto data persistida
   setTransaccionesIniciales(storage.getTransacciones());
 
   poblarSelectCategorias(sel('inputTipo').value);
   poblarFiltroCategorias();
+
+  // fecha por defecto = hoy
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
 
   refrescarTodo();
 
-  sel('inputTipo').addEventListener('change', e => poblarSelectCategorias(e.target.value));
+  // listeners
+  sel('inputTipo').addEventListener('change', e => {
+    poblarSelectCategorias(e.target.value);
+  });
+
   sel('formTransaccion').addEventListener('submit', onSubmitForm);
   sel('tablaMovs').addEventListener('click', onClickTabla);
 
@@ -78,36 +91,45 @@ async function iniciar() {
 function onSubmitForm(e) {
   e.preventDefault();
   const form = e.target;
-  const monto = parseFloat(form.monto.value);
-  if (!monto || monto <= 0) {
+  const data = {
+    tipo: form.tipo.value,
+    categoriaId: form.categoria.value,
+    monto: parseFloat(form.monto.value),
+    descripcion: form.descripcion.value.trim(),
+    fecha: form.fecha.value
+  };
+
+  if (!data.monto || data.monto <= 0) {
     mostrarToast('Poné un monto válido', 'error');
     return;
   }
-  agregarTransaccion({
-    tipo: form.tipo.value,
-    categoriaId: form.categoria.value,
-    monto,
-    descripcion: form.descripcion.value.trim(),
-    fecha: form.fecha.value
-  });
+  if (!data.fecha) {
+    mostrarToast('Falta la fecha', 'error');
+    return;
+  }
+
+  agregarTransaccion(data);
   mostrarToast('Transacción agregada', 'ok');
+
   form.reset();
   poblarSelectCategorias(sel('inputTipo').value);
-  poblarFiltroCategorias();
   sel('inputFecha').value = dayjs().format('YYYY-MM-DD');
+
   refrescarTodo();
 }
 
 async function onClickTabla(e) {
   const btn = e.target.closest('.btn-eliminar');
   if (!btn) return;
+  const id = btn.dataset.id;
   const ok = await confirmarEliminar();
   if (!ok) return;
-  eliminarTransaccion(btn.dataset.id);
+  eliminarTransaccion(id);
   mostrarToast('Movimiento eliminado', 'ok');
   refrescarTodo();
 }
 
+// TODO: ver si separo refrescarTodo en pintar/calcular cuando crezca
 function refrescarTodo() {
   pintarKPIs(calcularTotales());
   pintarTabla();

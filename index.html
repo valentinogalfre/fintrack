@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+  <!-- header -->
   <header class="topbar">
     <div class="brand">
       <span class="logo">●</span>
@@ -27,41 +29,55 @@
 
     <section class="tip-banner" id="tipBanner"></section>
 
+    <!-- dashboard -->
     <section class="dashboard">
-      <article class="card"><span class="card-label">Saldo total</span><strong class="card-value" id="saldoTotal">$ 0,00</strong></article>
-      <article class="card"><span class="card-label">Ingresos del mes</span><strong class="card-value verde" id="ingresosMes">$ 0,00</strong></article>
-      <article class="card"><span class="card-label">Gastos del mes</span><strong class="card-value rojo" id="gastosMes">$ 0,00</strong></article>
-      <article class="card"><span class="card-label">Balance del mes</span><strong class="card-value" id="balanceMes">$ 0,00</strong></article>
+      <article class="card">
+        <span class="card-label">Saldo total</span>
+        <strong class="card-value" id="saldoTotal">—</strong>
+      </article>
+      <article class="card">
+        <span class="card-label">Ingresos del mes</span>
+        <strong class="card-value verde" id="ingresosMes">—</strong>
+      </article>
+      <article class="card">
+        <span class="card-label">Gastos del mes</span>
+        <strong class="card-value rojo" id="gastosMes">—</strong>
+      </article>
+      <article class="card">
+        <span class="card-label">Balance del mes</span>
+        <strong class="card-value" id="balanceMes">—</strong>
+      </article>
     </section>
 
+    <!-- formulario + grafico -->
     <section class="grid-form">
       <div class="panel">
-      <h2>Nueva transacción</h2>
-      <form id="formTransaccion" class="form" autocomplete="off">
-        <div class="form-row">
-          <label>Tipo
-            <select name="tipo" id="inputTipo" required>
-              <option value="gasto">Gasto</option>
-              <option value="ingreso">Ingreso</option>
-            </select>
+        <h2>Nueva transacción</h2>
+        <form id="formTransaccion" class="form" autocomplete="off">
+          <div class="form-row">
+            <label>Tipo
+              <select name="tipo" id="inputTipo" required>
+                <option value="gasto">Gasto</option>
+                <option value="ingreso">Ingreso</option>
+              </select>
+            </label>
+            <label>Categoría
+              <select name="categoria" id="inputCategoria" required></select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Monto
+              <input type="number" name="monto" id="inputMonto" min="0" step="0.01" placeholder="0.00" required>
+            </label>
+            <label>Fecha
+              <input type="date" name="fecha" id="inputFecha" required>
+            </label>
+          </div>
+          <label>Descripción
+            <input type="text" name="descripcion" id="inputDescripcion" maxlength="60" placeholder="Café, sueldo, etc.">
           </label>
-          <label>Categoría
-            <select name="categoria" id="inputCategoria" required></select>
-          </label>
-        </div>
-        <div class="form-row">
-          <label>Monto
-            <input type="number" name="monto" id="inputMonto" min="0" step="0.01" placeholder="0.00" required>
-          </label>
-          <label>Fecha
-            <input type="date" name="fecha" id="inputFecha" required>
-          </label>
-        </div>
-        <label>Descripción
-          <input type="text" name="descripcion" id="inputDescripcion" maxlength="60" placeholder="Café, sueldo, etc.">
-        </label>
-        <button type="submit" class="btn-primary">Agregar</button>
-      </form>
+          <button type="submit" class="btn-primary">Agregar</button>
+        </form>
       </div>
 
       <div class="panel">
@@ -73,6 +89,7 @@
       </div>
     </section>
 
+    <!-- movimientos -->
     <section class="panel">
       <div class="movs-header">
         <h2>Movimientos</h2>
@@ -111,10 +128,13 @@
     <small>FinTrack · Entrega final del curso de JavaScript</small>
   </footer>
 
+  <!-- libs -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+
+  <!-- propios -->
   <script src="js/storage.js"></script>
   <script src="js/transacciones.js"></script>
   <script src="js/ui.js"></script>
